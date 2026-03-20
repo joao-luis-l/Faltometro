@@ -1,0 +1,117 @@
+:root {
+  --roxo:    #37193B;  /* fundo principal */
+  --rosa:    #E75A7A;  /* destaque / perigo */
+  --salmon:  #F59275;  /* alerta / aviso */
+  --amarelo: #F5C273;  /* accent / sucesso */
+  --sage:    #AEB395;  /* texto secundário */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+    background-color: var(--roxo);
+    color: var(--sage);
+    font-family: 'Alike Angular', serif;
+    min-height: 100vh;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+header{
+    text-align: center;
+    padding: 3rem 2rem 1.5rem;
+    border-bottom: 1px solid rgba(174, 179, 149, 0.2);
+}
+header h1{
+
+    font-family: 'Emilys Candy', cursive;
+    font-size: 2.5rem;
+    color: var(--amarelo);
+   
+}
+
+.navBar{
+
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 2rem 2.5rem;
+
+}
+
+.aba{
+    background-color: transparent;
+    border: 2px solid var(--sage);
+    color: var(--sage);
+    font-size: 1rem;
+    font-family: 'Alike Angular', serif;
+    padding: 0.6rem 2rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.aba:hover{
+    border-color: var(--amarelo);
+    color: var(--amarelo);
+}
+
+
+.aba.ativa{
+
+    background-color: var(--amarelo);
+    color: var(--roxo);
+    border-color: var(--amarelo);
+    font-weight: bold;
+
+
+}
+
+header p {
+  color: var(--sage);
+  font-size: 1.3rem;
+  margin-top: 0.5rem;
+  opacity: 0.7;
+}
+
+.aba-conteudo {
+  display: none;
+}
+
+.aba-conteudo.ativa {
+  display: block;
+}
+
+.form-materias {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2rem;
+  max-width: 500px;
+  margin: 2rem auto;
+}
+
+#input-nome {
+  background: transparent;
+  border: 2px solid var(--sage);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  color: var(--amarelo);
+  font-family: 'Alike Angular', serif;
+  font-size: 1rem;
+}
+
+#input-nome::placeholder {
+  color: var(--sage);
+  opacity: 0.6;
+}
+
+.dias, .periodos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
