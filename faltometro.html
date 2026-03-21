@@ -29,34 +29,46 @@
         <section id = "materias" class = "aba-conteudo">
             <div class = "form-materias">
                 <input type = "text" id = "input-nome" placeholder="Nome da Matéria">
-
+             
                 <div class = "dias">
-                    <label><input type = "checkbox" value = "seg">Segunda</label>
-                    <label><input type = "checkbox" value = "ter">Terça</label>
-                    <label><input type = "checkbox" value = "qua">Quarta</label>
-                    <label><input type = "checkbox" value = "qui">Quinta</label>
-                    <label><input type = "checkbox" value = "sex">Sexta</label>
+                    <h3>Dias</h3>
+                    <label><input type = "checkbox" value = "seg"> Segunda</label>
+                    <label><input type = "checkbox" value = "ter"> Terça</label>
+                    <label><input type = "checkbox" value = "qua"> Quarta</label>
+                    <label><input type = "checkbox" value = "qui"> Quinta</label>
+                    <label><input type = "checkbox" value = "sex"> Sexta</label>
                 </div>
 
                 <div class = "periodos">
-                    <label><input type = "radio" name = "periodo" value="1">Manhã 1 (8h-9:30)</label>
-                    <label><input type = "radio" name = "periodo" value="2">Manhã 2 (9:45-11:15)</label>
-                    <label><input type = "radio" name = "periodo" value="3">Manhã 3 (11:30-13h)</label>
+                    <h3>Periodos</h3>
+                    <label><input type = "checkbox" name = "periodo" value="1"> Manhã 1 (8h-9:30)</label>
+                    <label><input type = "checkbox" name = "periodo" value="2"> Manhã 2 (9:45-11:15)</label>
+                    <label><input type = "checkbox" name = "periodo" value="3"> Manhã 3 (11:30-13h)</label>
                 </div>
 
 
                 <button id="button-adicionar">Adicionar</button>
 
-                <div id = "lista-materias">
-
-
                 </div>
 
-
-            </div>
+            <div id = "lista-materias"></div>
         </section>
 
         <section id = "calendario" class = "aba-conteudo">
+
+            <div class="cal-header">
+                <button id="btn-mes-anterior">‹</button>
+                <h2 id="cal-titulo">Março 2026</h2>
+                <button id="btn-mes-proximo">›</button>
+            </div>
+
+            <div id="cal-grade"></div>
+
+                <div id="cal-sidebar" class="sidebar escondida">
+                    <h3 id="sidebar-data"></h3>
+                    <div id="sidebar-aulas"></div>
+                    <button id="btn-fechar-sidebar">✕</button>
+                </div>
 
 
         </section>
