@@ -10,6 +10,7 @@
   --salmon:  #F59275;
   --amarelo: #F5C273;
   --sage:    #AEB395;
+  --verde:   #3ecf8e;
 }
 
 body {
@@ -20,7 +21,7 @@ body {
 }
 
 .container {
-  max-width: 900px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -48,6 +49,7 @@ header p {
   justify-content: center;
   gap: 1rem;
   padding: 1.5rem 2rem 2.5rem;
+  flex-wrap: wrap;
 }
 
 .aba {
@@ -107,11 +109,56 @@ header p {
   opacity: 0.6;
 }
 
+/* ── Seleção de créditos ── */
+.creditos-selecao h3 {
+  color: var(--sage);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+  margin-bottom: 0.6rem;
+}
+
+.creditos-opcoes {
+  display: flex;
+  gap: 1rem;
+}
+
+.creditos-opcoes label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: var(--sage);
+  border: 2px solid var(--sage);
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+}
+
+.creditos-opcoes label:hover {
+  border-color: var(--amarelo);
+  color: var(--amarelo);
+}
+
+.creditos-opcoes input[type="radio"] {
+  display: none;
+}
+
+.creditos-opcoes label:has(input:checked) {
+  background-color: var(--amarelo);
+  border-color: var(--amarelo);
+  color: var(--roxo);
+  font-weight: bold;
+}
+
 /* ── Tabela de horários ── */
 .tabela-horarios {
   border-collapse: collapse;
   width: 100%;
   margin: 0.5rem 0;
+  table-layout: fixed;
 }
 
 .tabela-horarios th {
@@ -123,12 +170,18 @@ header p {
   opacity: 0.8;
 }
 
+.tabela-horarios th,
+.tabela-horarios td {
+  width: calc(100% / 6);
+}
+
 .tabela-horarios td {
   text-align: center;
   padding: 0.5rem 0.8rem;
   color: var(--sage);
   font-size: 0.85rem;
   border-top: 1px solid rgba(174, 179, 149, 0.1);
+  height: 52px;
 }
 
 .tabela-horarios td:first-child {
@@ -151,14 +204,22 @@ header p {
   transition: all 0.2s;
 }
 
-.tabela-horarios td:not(:first-child):not(.marcada):hover {
+.tabela-horarios td:not(:first-child):not(.marcada):not(.ocupada):hover {
   background: rgba(174, 179, 149, 0.1);
   border-radius: 8px;
 }
+
 .tabela-horarios td.marcada {
   background: var(--amarelo);
   color: var(--roxo);
   font-weight: bold;
+  border-radius: 8px;
+}
+
+.tabela-horarios td.ocupada {
+  background: rgba(231, 90, 122, 0.15);
+  color: var(--rosa);
+  cursor: not-allowed;
   border-radius: 8px;
 }
 
@@ -290,9 +351,9 @@ header p {
   cursor: default;
 }
 
-.cal-vazio { aspect-ratio: 1; }
-.fora-semestre { opacity: 0.15; }
-.fds { opacity: 0.3; }
+.cal-vazio      { aspect-ratio: 1; }
+.fora-semestre  { opacity: 0.15; }
+.fds            { opacity: 0.3; }
 
 .feriado {
   background: rgba(231, 90, 122, 0.15);
@@ -321,17 +382,10 @@ header p {
   display: flex;
 }
 
-
-#cal-grade {
-  max-width: 700px; /* mantém o calendário do mesmo tamanho */
-  margin: 0 auto;
-}
-
 #cal-sidebar {
   position: fixed;
   top: 20%;
   right: calc((100vw - 1200px) / 2 - 80px);
-  transform: translate(0,0);
   width: 300px;
   max-height: 80vh;
   background: #22192b;
@@ -344,6 +398,7 @@ header p {
   overflow-y: auto;
   pointer-events: none;
 }
+
 #cal-sidebar * {
   pointer-events: all;
 }
@@ -395,7 +450,7 @@ header p {
 }
 
 .btn-presente.ativo {
-  background: #3ecf8e;
+  background: var(--verde);
   color: var(--roxo);
   border-color: transparent;
   font-weight: bold;
@@ -425,31 +480,7 @@ header p {
   color: var(--roxo);
 }
 
-.tabela-horarios {
-  border-collapse: collapse;
-  width: 100%;
-  margin: 0.5rem 0;
-  table-layout: fixed; /* ← faz todas as colunas terem o mesmo tamanho */
-}
-
-.tabela-horarios th,
-.tabela-horarios td {
-  width: calc(100% / 6); /* 6 colunas: 1 label + 5 dias */
-}
-
-.tabela-horarios td:not(:first-child) {
-  cursor: pointer;
-  transition: all 0.2s;
-  height: 52px; /* ← altura uniforme */
-}
-
-.tabela-horarios td.ocupada {
-  background: rgba(231, 90, 122, 0.15);
-  color: var(--rosa);
-  cursor: not-allowed;
-  border-radius: 8px;
-}
-
+/* ── Resumo ── */
 .resumo-grid {
   display: flex;
   flex-wrap: wrap;
@@ -509,8 +540,239 @@ header p {
   opacity: 0.8;
 }
 
+/* faltas restantes em destaque */
+.resumo-restantes {
+  font-size: 1.1rem;
+  font-weight: bold;
+  font-family: 'Emilys Candy', cursive;
+  letter-spacing: 0.5px;
+}
+
+.resumo-avulsas {
+  font-size: 0.8rem;
+  color: var(--salmon);
+  opacity: 0.9;
+}
+
 .resumo-alerta {
   font-size: 0.85rem;
   color: var(--rosa);
   font-weight: bold;
+  padding: 0.4rem 0.8rem;
+  background: rgba(231, 90, 122, 0.1);
+  border: 1px solid rgba(231, 90, 122, 0.3);
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* ── Faltas Avulsas ── */
+.avulsas-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.avulsas-container h2 {
+  font-family: 'Emilys Candy', cursive;
+  color: var(--amarelo);
+  font-size: 1.8rem;
+}
+
+.avulsas-container > p {
+  color: var(--sage);
+  font-size: 0.95rem;
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+.avulsas-form {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(174,179,149,0.15);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#select-materia-avulsa {
+  background: transparent;
+  border: 2px solid var(--sage);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  color: var(--sage);
+  font-family: 'Alike Angular', serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+#select-materia-avulsa:focus {
+  outline: none;
+  border-color: var(--amarelo);
+}
+
+#select-materia-avulsa option {
+  background: #22192b;
+  color: var(--sage);
+}
+
+.avulsas-controle {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.avulsas-controle button {
+  background: transparent;
+  border: 2px solid var(--sage);
+  color: var(--sage);
+  border-radius: 999px;
+  width: 38px;
+  height: 38px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1;
+}
+
+.avulsas-controle button:hover {
+  border-color: var(--amarelo);
+  color: var(--amarelo);
+}
+
+#valor-avulsa {
+  font-family: 'Emilys Candy', cursive;
+  font-size: 2rem;
+  color: var(--amarelo);
+  min-width: 2rem;
+  text-align: center;
+}
+
+.avulsas-descricao {
+  color: var(--sage);
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+#btn-salvar-avulsa {
+  background-color: var(--amarelo);
+  color: var(--roxo);
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 2rem;
+  font-family: 'Alike Angular', serif;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  align-self: flex-start;
+}
+
+#btn-salvar-avulsa:hover {
+  opacity: 0.85;
+}
+
+#lista-avulsas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.avulsa-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(174,179,149,0.15);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+}
+
+.avulsa-nome {
+  color: var(--amarelo);
+  font-size: 0.95rem;
+}
+
+.avulsa-valor {
+  color: var(--salmon);
+  font-size: 0.85rem;
+}
+
+/* ── Aba Info ── */
+.info-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-container h2 {
+  font-family: 'Emilys Candy', cursive;
+  color: var(--amarelo);
+  font-size: 1.8rem;
+}
+
+.info-container h3 {
+  color: var(--sage);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.7;
+  margin-bottom: 0.3rem;
+}
+
+.info-container p {
+  color: var(--sage);
+  font-size: 0.95rem;
+  opacity: 0.8;
+  line-height: 1.6;
+}
+
+.info-tabela {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.info-tabela th {
+  color: var(--sage);
+  font-size: 0.85rem;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.6;
+  padding: 0.6rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(174, 179, 149, 0.2);
+}
+
+.info-tabela td {
+  padding: 0.7rem 1rem;
+  color: var(--sage);
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(174, 179, 149, 0.08);
+}
+
+.info-tabela td:last-child {
+  color: var(--amarelo);
+  font-weight: bold;
+  text-align: center;
+}
+
+.info-tabela tr:hover td {
+  background: rgba(255,255,255,0.03);
+}
+
+.info-nota {
+  background: rgba(231, 90, 122, 0.1);
+  border: 1px solid rgba(231, 90, 122, 0.3);
+  border-radius: 10px;
+  padding: 0.8rem 1.2rem;
+  color: var(--rosa) !important;
+  opacity: 1 !important;
 }

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<head>
+
+    <meta charset="UTF-8">
+    <title>Faltometro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alike+Angular&family=Emilys+Candy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+  <div class="container">
+    <header>
+        <h1>Bem vindo(a) ao Faltômetro!!!</h1>
+        <p>Para não perdermos nossa bolsinha!!!</p>
+    </header>
+
+    <nav class="navBar">
+        <button class="aba" id="button-materias">Matérias</button>
+        <button class="aba" id="button-calendario">Calendário</button>
+        <button class="aba" id="button-resumo">Resumo</button>
+        <button class="aba" id="button-avulsas">Faltas Avulsas</button>
+        <button class="aba" id="button-info">Info</button>
+    </nav>
+
+    <main>
+
+      <!-- ── Aba Matérias ── -->
+      <section id="materias" class="aba-conteudo">
+        <div class="form-materias">
+
+          <input type="text" id="input-nome" placeholder="Nome da Matéria">
+
+          <div class="creditos-selecao">
+            <h3>Créditos</h3>
+            <div class="creditos-opcoes">
+              <label>
+                <input type="radio" name="creditos" value="2">
+                2 créditos
+              </label>
+              <label>
+                <input type="radio" name="creditos" value="4" checked>
+                4 créditos
+              </label>
+            </div>
+          </div>
+
+          <table class="tabela-horarios">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Segunda</th>
+                <th>Terça</th>
+                <th>Quarta</th>
+                <th>Quinta</th>
+                <th>Sexta</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Manhã 1<br><span>8h–9h30</span></td>
+                <td><input type="checkbox" name="seg-1" value="seg-1"></td>
+                <td><input type="checkbox" name="ter-1" value="ter-1"></td>
+                <td><input type="checkbox" name="qua-1" value="qua-1"></td>
+                <td><input type="checkbox" name="qui-1" value="qui-1"></td>
+                <td><input type="checkbox" name="sex-1" value="sex-1"></td>
+              </tr>
+              <tr>
+                <td>Manhã 2<br><span>9h45–11h15</span></td>
+                <td><input type="checkbox" name="seg-2" value="seg-2"></td>
+                <td><input type="checkbox" name="ter-2" value="ter-2"></td>
+                <td><input type="checkbox" name="qua-2" value="qua-2"></td>
+                <td><input type="checkbox" name="qui-2" value="qui-2"></td>
+                <td><input type="checkbox" name="sex-2" value="sex-2"></td>
+              </tr>
+              <tr>
+                <td>Manhã 3<br><span>11h30–13h</span></td>
+                <td><input type="checkbox" name="seg-3" value="seg-3"></td>
+                <td><input type="checkbox" name="ter-3" value="ter-3"></td>
+                <td><input type="checkbox" name="qua-3" value="qua-3"></td>
+                <td><input type="checkbox" name="qui-3" value="qui-3"></td>
+                <td><input type="checkbox" name="sex-3" value="sex-3"></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button id="button-adicionar">Adicionar Matéria</button>
+        </div>
+
+        <div id="lista-materias"></div>
+      </section>
+
+      <!-- ── Aba Calendário ── -->
+      <section id="calendario" class="aba-conteudo">
+        <div class="cal-header">
+          <button id="btn-mes-anterior">‹</button>
+          <h2 id="cal-titulo">Março 2026</h2>
+          <button id="btn-mes-proximo">›</button>
+        </div>
+        <div id="cal-grade"></div>
+      </section>
+
+      <!-- ── Aba Resumo ── -->
+      <section id="resumo" class="aba-conteudo">
+      </section>
+
+      <!-- ── Aba Faltas Avulsas ── -->
+      <section id="avulsas" class="aba-conteudo">
+        <div class="avulsas-container">
+          <h2>Faltas Avulsas</h2>
+          <p>Registre faltas sem precisar informar o dia. Elas serão somadas diretamente ao total da matéria.</p>
+
+          <div class="avulsas-form">
+            <select id="select-materia-avulsa">
+              <option value="">Selecione a matéria...</option>
+            </select>
+
+            <div class="avulsas-controle">
+              <button id="btn-diminuir-avulsa">−</button>
+              <span id="valor-avulsa">0</span>
+              <button id="btn-aumentar-avulsa">+</button>
+            </div>
+
+            <p class="avulsas-descricao">faltas avulsas para esta matéria</p>
+            <button id="btn-salvar-avulsa">Salvar</button>
+          </div>
+
+          <div id="lista-avulsas"></div>
+        </div>
+      </section>
+
+      <!-- ── Aba Info ── -->
+      <section id="info" class="aba-conteudo">
+        <div class="info-container">
+          <h2>Tabela de Limite de Faltas — PUCRS</h2>
+          <p>O limite de faltas varia conforme os créditos da disciplina e os dias em que ela é ministrada.</p>
+          <p>Obs. Os dados ficam salvos localmente em seu navegador :)</p>
+
+          <h3>Disciplinas de 4 créditos</h3>
+          <table class="info-tabela">
+            <thead>
+              <tr>
+                <th>Dias</th>
+                <th>Limite de faltas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Segunda e Terça</td><td>16</td></tr>
+              <tr><td>Segunda e Quarta</td><td>14</td></tr>
+              <tr><td>Segunda e Quinta</td><td>16</td></tr>
+              <tr><td>Segunda e Sexta</td><td>16</td></tr>
+              <tr><td>Terça e Quarta</td><td>14</td></tr>
+              <tr><td>Terça e Quinta</td><td>16</td></tr>
+              <tr><td>Terça e Sexta</td><td>16</td></tr>
+              <tr><td>Quarta e Quinta</td><td>16</td></tr>
+              <tr><td>Quarta e Sexta</td><td>16</td></tr>
+              <tr><td>Quinta e Sexta</td><td>16</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Disciplinas de 2 créditos</h3>
+          <table class="info-tabela">
+            <thead>
+              <tr>
+                <th>Dia</th>
+                <th>Limite de faltas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Segunda</td><td>8</td></tr>
+              <tr><td>Terça</td><td>8</td></tr>
+              <tr><td>Quarta</td><td>6</td></tr>
+              <tr><td>Quinta</td><td>8</td></tr>
+              <tr><td>Sexta</td><td>8</td></tr>
+            </tbody>
+          </table>
+
+          <p class="info-nota">Ultrapassar o limite de faltas resulta na perda da bolsa PROUNI.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="cal-sidebar" class="sidebar escondida">
+    <h3 id="sidebar-data"></h3>
+    <div id="sidebar-aulas"></div>
+    <button id="btn-fechar-sidebar">✕</button>
+  </div>
+
+</body>
+<script src="script.js"></script>
