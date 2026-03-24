@@ -1,4 +1,4 @@
-// ── Abas ──
+
 const botoes = document.querySelectorAll(".aba");
 const secoes = document.querySelectorAll(".aba-conteudo");
 
@@ -17,7 +17,7 @@ botoes.forEach((botao) => {
 
 botoes[0].click();
 
-// ── Tabela de horários: clique na célula ──
+//tabela de horários
 document.querySelectorAll(".tabela-horarios td:not(:first-child)").forEach((cel) => {
   cel.addEventListener("click", () => {
     if (cel.classList.contains("ocupada")) return;
@@ -46,7 +46,7 @@ document.querySelectorAll(".tabela-horarios td:not(:first-child)").forEach((cel)
   });
 });
 
-// ── Atualizar células ocupadas na tabela ──
+// atualiza celulas
 function atualizarTabelaOcupados() {
   const salvas = JSON.parse(localStorage.getItem("materias") || "[]");
 
@@ -67,7 +67,7 @@ function atualizarTabelaOcupados() {
   });
 }
 
-// ── Adicionar matéria ──
+//adicionar materia
 document.getElementById("button-adicionar").addEventListener("click", () => {
   const nome     = document.getElementById("input-nome").value.trim();
   const creditos = document.querySelector('input[name="creditos"]:checked')?.value || "4";
@@ -77,8 +77,14 @@ document.getElementById("button-adicionar").addEventListener("click", () => {
     return { dia, periodo };
   });
 
-  if (!nome)                  { alert("Digite o nome da matéria!");          return; }
-  if (!aulasMarcadas.length)  { alert("Selecione pelo menos um horário!");   return; }
+  if (!nome){ 
+    alert("Digite o nome da matéria!");          
+    return; 
+  }
+  if (!aulasMarcadas.length){ 
+    alert("Selecione pelo menos um horário!");   
+    return; 
+  }
 
   const materia = { id: Date.now(), nome, creditos: Number(creditos), aulas: aulasMarcadas };
 
@@ -89,7 +95,7 @@ document.getElementById("button-adicionar").addEventListener("click", () => {
   atualizarTabelaOcupados();
 });
 
-// ── Salvar e remover matérias ──
+// remove ou salva materias
 function salvarMateria(materia) {
   const salvas = JSON.parse(localStorage.getItem("materias") || "[]");
   salvas.push(materia);
@@ -101,14 +107,13 @@ function removerMateria(id) {
   salvas = salvas.filter((m) => m.id !== id);
   localStorage.setItem("materias", JSON.stringify(salvas));
 
-  // Remove também as faltas avulsas dessa matéria
   localStorage.removeItem(`avulsas-${id}`);
 
   renderizarMaterias();
   atualizarTabelaOcupados();
 }
 
-// ── Renderizar cards de matérias ──
+// card materias
 const NOMES_DIAS     = { seg: "Seg", ter: "Ter", qua: "Qua", qui: "Qui", sex: "Sex" };
 const NOMES_PERIODOS = { 1: "M1", 2: "M2", 3: "M3" };
 
@@ -134,7 +139,7 @@ function renderizarMaterias() {
   });
 }
 
-// ── Tabela de limites de faltas PUCRS ──
+// tabela de limites 
 const LIMITES_FALTAS = {
   4: {
     "seg-ter": 16, "seg-qua": 14, "seg-qui": 16, "seg-sex": 16,
@@ -163,7 +168,6 @@ function getLimiteFaltas(mat) {
   return 16;
 }
 
-// ── Faltas avulsas ──
 function getAvulsas(id) {
   return Number(localStorage.getItem(`avulsas-${id}`) || 0);
 }
@@ -172,7 +176,7 @@ function setAvulsas(id, valor) {
   localStorage.setItem(`avulsas-${id}`, Math.max(0, valor));
 }
 
-// Contador da tela de avulsas
+// contador da tela de avulsas
 let valorAvulsaAtual = 0;
 
 document.getElementById("btn-aumentar-avulsa").addEventListener("click", () => {
@@ -201,7 +205,7 @@ document.getElementById("btn-salvar-avulsa").addEventListener("click", () => {
 function renderizarAvulsas() {
   const salvas = JSON.parse(localStorage.getItem("materias") || "[]");
 
-  // Atualiza o select
+  // atualiza select
   const select = document.getElementById("select-materia-avulsa");
   const idAtual = select.value;
   select.innerHTML = '<option value="">Selecione a matéria...</option>';
@@ -213,13 +217,13 @@ function renderizarAvulsas() {
   });
   select.value = idAtual;
 
-  // Atualiza o contador para a matéria selecionada
+  // atualiza contador p/ materia selecionada
   if (idAtual) {
     valorAvulsaAtual = getAvulsas(Number(idAtual));
     document.getElementById("valor-avulsa").textContent = valorAvulsaAtual;
   }
 
-  // Lista com todas as matérias e suas avulsas
+  // lista com todas as matérias e suas avulsas
   const lista = document.getElementById("lista-avulsas");
   lista.innerHTML = "";
 
@@ -237,14 +241,14 @@ function renderizarAvulsas() {
   });
 }
 
-// Quando trocar a matéria no select, atualiza o contador
+//quando trocar a materia atualiza o contador
 document.getElementById("select-materia-avulsa").addEventListener("change", (e) => {
   const id = Number(e.target.value);
   valorAvulsaAtual = id ? getAvulsas(id) : 0;
   document.getElementById("valor-avulsa").textContent = valorAvulsaAtual;
 });
 
-// ── Calendário ──
+// calendario
 const FERIADOS = [
   "2026-04-02", "2026-04-03", "2026-04-04", "2026-04-05",
   "2026-04-21",
@@ -325,7 +329,7 @@ document.getElementById("btn-mes-proximo").addEventListener("click", () => {
   gerarCalendario(anoAtual, mesAtual);
 });
 
-// ── Sidebar ──
+// sidebar
 function abrirSidebar(dataStr, diaSem) {
   const materias = JSON.parse(localStorage.getItem("materias") || "[]");
 
@@ -390,16 +394,16 @@ document.getElementById("btn-fechar-sidebar").addEventListener("click", () => {
   document.getElementById("cal-sidebar").classList.add("escondida");
 });
 
-// ── Resumo ──
+//resumo
 function calcularEstatisticas(mat) {
   let totalAulas = 0;
-  let presencas  = 0;
-  let faltas     = 0;
+  let presencas= 0;
+  let faltas = 0;
 
   const data = new Date(INICIO_SEMESTRE);
   while (data <= FIM_SEMESTRE) {
-    const dataStr    = formatarData(data.getFullYear(), data.getMonth(), data.getDate());
-    const diaSem     = DIAS_SEMANA[data.getDay()];
+    const dataStr = formatarData(data.getFullYear(), data.getMonth(), data.getDate());
+    const diaSem = DIAS_SEMANA[data.getDay()];
     const aulasNoDia = mat.aulas.filter((a) => a.dia === diaSem);
 
     if (!FERIADOS.includes(dataStr) && aulasNoDia.length > 0) {
@@ -408,24 +412,24 @@ function calcularEstatisticas(mat) {
         const chave  = `${mat.id}-${dataStr}-${a.periodo}`;
         const status = localStorage.getItem(chave);
 
-        const hoje        = new Date();
+        const hoje = new Date();
         hoje.setHours(0, 0, 0, 0);
-        const dataAula    = new Date(dataStr);
+        const dataAula = new Date(dataStr);
         const statusFinal = status || (dataAula <= hoje ? "presente" : null);
 
         if (statusFinal === "presente") presencas += 2;
-        else if (statusFinal === "falta") faltas   += 2;
+        else if (statusFinal === "falta") faltas += 2;
       });
     }
 
     data.setDate(data.getDate() + 1);
   }
 
-  // Soma as faltas avulsas
+  // soma faltas avulsas
   faltas += getAvulsas(mat.id);
 
-  const limiteFaltas    = getLimiteFaltas(mat);
-  const percentual      = totalAulas > 0 ? Math.round((presencas / totalAulas) * 100) : 100;
+  const limiteFaltas = getLimiteFaltas(mat);
+  const percentual = totalAulas > 0 ? Math.round((presencas / totalAulas) * 100) : 100;
   const faltasRestantes = limiteFaltas - faltas;
 
   return { totalAulas, presencas, faltas, percentual, limiteFaltas, faltasRestantes };
@@ -453,13 +457,14 @@ function renderizarResumo() {
   salvas.forEach((mat) => {
     const { totalAulas, presencas, faltas, percentual, limiteFaltas, faltasRestantes } = calcularEstatisticas(mat);
 
-    const corBarra    = percentual >= 85 ? "#3ecf8e" : percentual >= 75 ? "var(--amarelo)" : "var(--rosa)";
+    const corBarra = percentual >= 85 ? "#3ecf8e" : percentual >= 75 ? "var(--amarelo)" : "var(--rosa)";
     const corRestantes = corFaltasRestantes(faltasRestantes, limiteFaltas);
-    const avulsas      = getAvulsas(mat.id);
+    const avulsas = getAvulsas(mat.id);
 
     const textoAlerta =
-      faltasRestantes <= 0          ? "Bolsa em risco!"  :
-      faltasRestantes <= 4           ? "Atencao!"        : "";
+
+      faltasRestantes <= 0 ? "Bolsa em risco!"  :
+      faltasRestantes <= 4 ? "Atencao!" : "";
 
     const horarios = mat.aulas
       .map((a) => `${NOMES_DIAS[a.dia]} ${NOMES_PERIODOS[a.periodo]}`)
@@ -495,7 +500,7 @@ function renderizarResumo() {
   container.appendChild(grid);
 }
 
-// ── Inicializacao ──
+// inicializar
 gerarCalendario(anoAtual, mesAtual);
 renderizarMaterias();
 atualizarTabelaOcupados();
