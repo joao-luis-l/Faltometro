@@ -84,7 +84,7 @@ header p {
   display: block;
 }
 
-/* ── Formulário de matérias ── */
+
 .form-materias {
   display: flex;
   flex-direction: column;
@@ -109,7 +109,7 @@ header p {
   opacity: 0.6;
 }
 
-/* ── Seleção de créditos ── */
+
 .creditos-selecao h3 {
   color: var(--sage);
   font-size: 0.85rem;
@@ -153,7 +153,7 @@ header p {
   font-weight: bold;
 }
 
-/* ── Tabela de horários ── */
+
 .tabela-horarios {
   border-collapse: collapse;
   width: 100%;
@@ -223,7 +223,7 @@ header p {
   border-radius: 8px;
 }
 
-/* ── Botão adicionar ── */
+
 #button-adicionar {
   background-color: var(--amarelo);
   color: var(--roxo);
@@ -242,7 +242,6 @@ header p {
   opacity: 0.85;
 }
 
-/* ── Lista de matérias ── */
 #lista-materias {
   display: flex;
   flex-wrap: wrap;
@@ -290,7 +289,7 @@ header p {
   color: var(--roxo);
 }
 
-/* ── Calendário ── */
+
 .cal-header {
   display: flex;
   align-items: center;
@@ -373,7 +372,7 @@ header p {
   color: var(--amarelo);
 }
 
-/* ── Sidebar ── */
+
 .escondida {
   display: none !important;
 }
@@ -480,7 +479,7 @@ header p {
   color: var(--roxo);
 }
 
-/* ── Resumo ── */
+
 .resumo-grid {
   display: flex;
   flex-wrap: wrap;
@@ -540,7 +539,7 @@ header p {
   opacity: 0.8;
 }
 
-/* faltas restantes em destaque */
+
 .resumo-restantes {
   font-size: 1.1rem;
   font-weight: bold;
@@ -565,7 +564,7 @@ header p {
   text-align: center;
 }
 
-/* ── Faltas Avulsas ── */
+
 .avulsas-container {
   max-width: 600px;
   margin: 2rem auto;
@@ -702,7 +701,7 @@ header p {
   font-size: 0.85rem;
 }
 
-/* ── Aba Info ── */
+
 .info-container {
   max-width: 700px;
   margin: 2rem auto;
